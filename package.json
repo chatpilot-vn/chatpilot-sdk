@@ -6,7 +6,12 @@
   "type": "module",
   "author": "ChatPilot",
   "homepage": "https://chatpilot.vn",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chatpilot-vn/chatpilot-sdk.git"
+  },
   "bugs": {
+    "url": "https://github.com/chatpilot-vn/chatpilot-sdk/issues",
     "email": "support@ndevation.com"
   },
   "keywords": [

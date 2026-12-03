@@ -10,7 +10,7 @@ Email [support@ndevation.com](mailto:support@ndevation.com) with:
 - steps to reproduce, or a proof of concept that does not include live customer data
 - the impact you believe it has
 
-You can also use GitHub private vulnerability reporting once it is enabled on this repository. Please give the maintainers a chance to respond before any public disclosure.
+You can also use [private vulnerability reporting](https://github.com/chatpilot-vn/chatpilot-sdk/security/advisories/new) once it is enabled on [chatpilot-vn/chatpilot-sdk](https://github.com/chatpilot-vn/chatpilot-sdk). Please give the maintainers a chance to respond before any public disclosure.
 
 ## Supported versions
 

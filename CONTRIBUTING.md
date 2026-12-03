@@ -31,7 +31,7 @@ Publishing needs:
 
 - an npm organization named `chatpilot` (the scope was unregistered when this repository was created)
 - a repository secret `NPM_TOKEN` with permission to publish `@chatpilot/sdk`
-- a public GitHub repository, which npm provenance requires
+- the public repository [chatpilot-vn/chatpilot-sdk](https://github.com/chatpilot-vn/chatpilot-sdk), which npm provenance requires
 
 `src/version.ts` is rewritten by `scripts/sync-version.mjs` during `npm run version-packages`. Do not edit that file by hand.
 

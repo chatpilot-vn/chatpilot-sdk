@@ -4,6 +4,8 @@ SDK TypeScript chính thức cho [External API](https://chatpilot.vn/docs/api-in
 
 Client chạy phía server. API key là bí mật, gắn với một Page (một shop hoặc fanpage), nên các method không nhận `pageId`. SDK không có dependency lúc chạy: chỉ dùng `fetch` và Web Crypto.
 
+Mã nguồn và issue: [github.com/chatpilot-vn/chatpilot-sdk](https://github.com/chatpilot-vn/chatpilot-sdk).
+
 ```bash
 npm install @chatpilot/sdk
 ```

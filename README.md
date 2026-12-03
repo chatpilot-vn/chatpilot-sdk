@@ -4,6 +4,8 @@ Official TypeScript SDK for the [ChatPilot External API](https://chatpilot.vn/do
 
 The client runs on a server. An API key is a secret scoped to one Page (one shop or fanpage), so methods do not take a `pageId`. There are no runtime dependencies: the SDK uses `fetch` and Web Crypto.
 
+Source and issues: [github.com/chatpilot-vn/chatpilot-sdk](https://github.com/chatpilot-vn/chatpilot-sdk).
+
 ```bash
 npm install @chatpilot/sdk
 ```
