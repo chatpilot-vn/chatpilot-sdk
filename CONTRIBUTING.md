@@ -25,7 +25,8 @@ Node.js 18 or newer is required. CI runs lint, typecheck, tests, and the build o
 Merging to `main` runs `.github/workflows/release.yml`.
 
 - If the branch contains changesets, the workflow opens a "Version Packages" pull request.
-- If it does not, `changeset publish` publishes the current version to npm with provenance and tags `vX.Y.Z`. The workflow then creates a GitHub Release for that tag.
+- If it does not, and the `NPM_TOKEN` secret is set, `changeset publish` publishes the current version to npm with provenance and tags `vX.Y.Z`. The workflow then creates a GitHub Release for that tag.
+- If `NPM_TOKEN` is unset and there are no changesets, publish is skipped. The `@chatpilot` npm organization has to exist first; without it npm returns 404.
 
 Publishing needs:
 
