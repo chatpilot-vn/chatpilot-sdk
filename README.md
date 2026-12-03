@@ -322,7 +322,6 @@ npm run build
 Checked against [the public API docs](https://chatpilot.vn/docs/api-integration) while this SDK was written:
 
 - Production base URL is `https://api.chatpilot.vn`. A staging URL is not in those docs. Set `baseUrl` when you have one.
-- The npm scope `@chatpilot` was unregistered, and `@chatpilot/sdk` was not published. The first publish has to create that npm organization. See CONTRIBUTING.
 - `lastMessage` and `counts` on `GET /v1/conversations` still have no fixed schema. The SDK types them loosely and does not drop extra fields.
 
 ## License

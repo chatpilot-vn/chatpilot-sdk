@@ -53,7 +53,7 @@ jobs:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
       - name: Skip npm publish
         if: steps.mode.outputs.pending == 'false' && steps.mode.outputs.token == 'false'
-        run: echo "No pending changesets and NPM_TOKEN is unset. Skipping publish until the chatpilot npm organization exists and the secret is set."
+        run: echo "No pending changesets and NPM_TOKEN is unset. Skipping publish until the secret is set."
       - name: Create GitHub Release
         if: steps.changesets.outputs.published == 'true'
         env:

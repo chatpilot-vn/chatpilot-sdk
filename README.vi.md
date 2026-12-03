@@ -322,7 +322,6 @@ npm run build
 Đã đối chiếu với [docs API public](https://chatpilot.vn/docs/api-integration) lúc viết SDK:
 
 - Base URL production là `https://api.chatpilot.vn`. Docs đó không có URL staging. Truyền `baseUrl` khi team cung cấp.
-- Scope npm `@chatpilot` chưa được đăng ký, và `@chatpilot/sdk` chưa được publish. Lần publish đầu phải tạo organization trên npm. Xem CONTRIBUTING.
 - `lastMessage` và `counts` của `GET /v1/conversations` chưa có schema cố định. SDK để kiểu lỏng và không bỏ field thừa.
 
 ## Giấy phép

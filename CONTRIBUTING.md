@@ -26,11 +26,10 @@ Merging to `main` runs `.github/workflows/release.yml`.
 
 - If the branch contains changesets, the workflow opens a "Version Packages" pull request.
 - If it does not, and the `NPM_TOKEN` secret is set, `changeset publish` publishes the current version to npm with provenance and tags `vX.Y.Z`. The workflow then creates a GitHub Release for that tag.
-- If `NPM_TOKEN` is unset and there are no changesets, publish is skipped. The `@chatpilot` npm organization has to exist first; without it npm returns 404.
+- If `NPM_TOKEN` is unset and there are no changesets, publish is skipped.
 
-Publishing needs:
+[`@chatpilot/sdk`](https://www.npmjs.com/package/@chatpilot/sdk) is public. `0.1.0` is the current release. Later versions still publish from this workflow, which needs:
 
-- an npm organization named `chatpilot` (the scope was unregistered when this repository was created)
 - a repository secret `NPM_TOKEN` with permission to publish `@chatpilot/sdk`
 - the public repository [chatpilot-vn/chatpilot-sdk](https://github.com/chatpilot-vn/chatpilot-sdk), which npm provenance requires
 
