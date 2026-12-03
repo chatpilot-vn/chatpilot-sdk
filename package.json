@@ -1,0 +1,79 @@
+{
+  "name": "@chatpilot/sdk",
+  "version": "0.1.0",
+  "description": "Official TypeScript SDK for the ChatPilot External API and webhooks.",
+  "license": "MIT",
+  "type": "module",
+  "author": "ChatPilot",
+  "homepage": "https://chatpilot.vn",
+  "bugs": {
+    "email": "support@ndevation.com"
+  },
+  "keywords": [
+    "chatpilot",
+    "sdk",
+    "webhook",
+    "chatbot",
+    "ai"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./webhooks": {
+      "types": "./dist/webhooks/index.d.ts",
+      "import": "./dist/webhooks/index.js",
+      "require": "./dist/webhooks/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.vi.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run && vitest run --config vitest.edge.config.ts",
+    "test:watch": "vitest",
+    "check:exports": "node scripts/check-exports.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version && node scripts/sync-version.mjs",
+    "release": "changeset publish",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.7",
+    "@edge-runtime/vm": "^5.0.0",
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^18.19.130",
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0",
+    "msw": "^2.15.0",
+    "prettier": "^3.10.1",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^3.2.7"
+  }
+}
