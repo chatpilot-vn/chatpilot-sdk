@@ -105,5 +105,8 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^3.2.7"
+  },
+  "overrides": {
+    "vite": "6.4.6"
   }
 }
