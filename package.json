@@ -94,7 +94,7 @@
     "@changesets/cli": "^2.29.7",
     "@edge-runtime/vm": "^5.0.0",
     "@eslint/js": "^9.39.5",
-    "@types/node": "^18.19.130",
+    "@types/node": "^26.6.11",
     "eslint": "^9.39.5",
     "globals": "^15.15.0",
     "msw": "^2.15.0",
