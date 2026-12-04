@@ -1,0 +1,270 @@
+{
+  "name": "ChatPilot order notification",
+  "nodes": [
+    {
+      "id": "ChatPilot webhook",
+      "name": "ChatPilot webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chatpilot-order-notify",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      }
+    },
+    {
+      "id": "Verify signature",
+      "name": "Verify signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const crypto = require(\"crypto\");\nfunction verifyChatPilotSignature(payload, signature, secret, nowSeconds) {\n  if (typeof payload !== \"string\" || typeof signature !== \"string\" || typeof secret !== \"string\") {\n    return false;\n  }\n  const match = /^t=(\\d{1,15}),v1=([a-f0-9]+)$/i.exec(signature.trim());\n  if (!match) return false;\n  const timestamp = Number(match[1]);\n  const now = Number.isFinite(nowSeconds) ? nowSeconds : Math.floor(Date.now() / 1000);\n  if (Math.abs(now - timestamp) > 300) return false;\n  const cryptoApi =\n    typeof crypto !== \"undefined\" && typeof crypto.createHmac === \"function\"\n      ? crypto\n      : require(\"crypto\");\n  const expected = cryptoApi\n    .createHmac(\"sha256\", secret)\n    .update(`${timestamp}.${payload}`)\n    .digest(\"hex\");\n  const actual = match[2].toLowerCase();\n  if (expected.length !== actual.length) return false;\n  return cryptoApi.timingSafeEqual(Buffer.from(expected), Buffer.from(actual));\n}\n// end verifyChatPilotSignature\n\nconst item = $input.first();\nconst headers = item.json.headers || {};\nconst signature = headers[\"x-chatpilot-signature\"] || headers[\"X-ChatPilot-Signature\"] || \"\";\nlet payload = \"\";\nif (typeof item.json.body === \"string\") payload = item.json.body;\nelse if (typeof item.json.rawBody === \"string\") payload = item.json.rawBody;\nelse if (item.binary && item.binary.data && item.binary.data.data) {\n  payload = Buffer.from(item.binary.data.data, \"base64\").toString(\"utf8\");\n}\nconst secret = $env.CHATPILOT_WEBHOOK_SECRET || \"\";\nconst verified =\n  payload.length > 0 &&\n  verifyChatPilotSignature(payload, signature, secret, Math.floor(Date.now() / 1000));\nif (!verified) return [{ json: { verified: \"false\" } }];\nlet event;\ntry {\n  event = JSON.parse(payload);\n} catch {\n  return [{ json: { verified: \"false\" } }];\n}\nif (!event || typeof event.id !== \"string\" || typeof event.event !== \"string\") {\n  return [{ json: { verified: \"false\" } }];\n}\nreturn [{ json: { verified: \"true\", event } }];"
+      }
+    },
+    {
+      "id": "Signature ok?",
+      "name": "Signature ok?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [700, 300],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "Signature ok?-condition",
+              "leftValue": "={{ $json.verified }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "Remember event id",
+      "name": "Remember event id",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [940, 180],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const staticData = $getWorkflowStaticData(\"global\");\nstaticData.seen = staticData.seen || {};\nconst event = $json.event;\nif (!event || typeof event.id !== \"string\") return [{ json: { duplicate: true } }];\nif (staticData.seen[event.id]) return [{ json: { duplicate: true, event } }];\nstaticData.seen[event.id] = Date.now();\nreturn [{ json: { duplicate: false, event } }];"
+      }
+    },
+    {
+      "id": "Order only",
+      "name": "Order only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1160, 180],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const event = $json.event;\nif ($json.duplicate || !event || event.event !== \"order.created\") {\n  return [{ json: { handle: \"false\", event } }];\n}\nreturn [{ json: { handle: \"true\", event } }];"
+      }
+    },
+    {
+      "id": "Is new order?",
+      "name": "Is new order?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1380, 180],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "Is new order?-condition",
+              "leftValue": "={{ $json.handle }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "Slack",
+      "name": "Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [1600, 40],
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $env.SLACK_CHANNEL }}"
+        },
+        "text": "=ChatPilot order {{ $json.event.data.bookingId }}: {{ $json.event.data.itemName }} x {{ $json.event.data.quantity }}"
+      }
+    },
+    {
+      "id": "Telegram",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1600, 280],
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "=ChatPilot order {{ $json.event.data.bookingId }}: {{ $json.event.data.itemName }}"
+      }
+    },
+    {
+      "id": "Accept event",
+      "name": "Accept event",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1840, 420],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ received: true }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "Reject signature",
+      "name": "Reject signature",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [940, 480],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ error: \"Invalid signature\" }) }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    }
+  ],
+  "connections": {
+    "ChatPilot webhook": {
+      "main": [
+        [
+          {
+            "node": "Verify signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify signature": {
+      "main": [
+        [
+          {
+            "node": "Signature ok?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Signature ok?": {
+      "main": [
+        [
+          {
+            "node": "Remember event id",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remember event id": {
+      "main": [
+        [
+          {
+            "node": "Order only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Order only": {
+      "main": [
+        [
+          {
+            "node": "Is new order?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is new order?": {
+      "main": [
+        [
+          {
+            "node": "Slack",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Accept event",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Accept event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

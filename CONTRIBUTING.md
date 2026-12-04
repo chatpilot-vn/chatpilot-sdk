@@ -43,6 +43,32 @@ Maintainers should enable, outside this tree:
 - Dependabot (the config is in `.github/dependabot.yml`)
 - branch protection on `main`: require the CI workflow, and disallow force-pushes
 
+## Examples
+
+Each directory under `examples/` (except `examples/n8n`) has its own `package.json`. Build the SDK first, then:
+
+```bash
+npm run build
+npm run check:examples
+npm run check:n8n
+```
+
+`check:examples` installs, typechecks, and tests every example. Tests use a mock `fetch` or a locally signed webhook. They do not call `api.chatpilot.vn` and they do not need a real key.
+
+n8n workflows are JSON templates. `check:n8n` rejects credential material and checks that ChatPilot URLs match `contract/sdk-operations.json`. It also runs the signature helper against a body signed the same way the SDK verifies.
+
+## Trusted publishing
+
+npm can publish this package from GitHub Actions with OIDC instead of a long-lived token. The release workflow already requests `id-token: write`, and `publishConfig.provenance` is set.
+
+To switch, after a maintainer approves it:
+
+1. On npmjs.com, open `@chatpilot/sdk` → Settings → Trusted Publisher.
+2. Add GitHub Actions for `chatpilot-vn/chatpilot-sdk`, workflow `release.yml`.
+3. Publish once that way, then delete the `NPM_TOKEN` secret.
+
+Until that publisher exists, the workflow keeps using `NPM_TOKEN`. Do not remove the secret first.
+
 ## Smoke test
 
 `scripts/smoke.mjs` calls `GET /v1/conversations` with `CHATPILOT_API_KEY`. It does not send a chat message, so it does not spend AI credit. A staging base URL, when the ChatPilot team provides one, goes in `CHATPILOT_BASE_URL`. Never commit the key.

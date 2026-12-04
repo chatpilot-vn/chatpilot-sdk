@@ -5,3 +5,4 @@ package-lock.json
 examples/**/node_modules
 examples/**/.next
 examples/**/next-env.d.ts
+docs/api

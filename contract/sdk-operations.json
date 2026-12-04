@@ -1,0 +1,147 @@
+{
+  "operations": [
+    {
+      "sdk": "chat.send",
+      "httpMethod": "POST",
+      "path": "/v1/chat/messages",
+      "requestType": "ChatSendParams",
+      "requestIn": "body"
+    },
+    {
+      "sdk": "conversations.list",
+      "httpMethod": "GET",
+      "path": "/v1/conversations",
+      "requestType": "ListConversationsParams",
+      "requestIn": "query"
+    },
+    {
+      "sdk": "conversations.listAll",
+      "httpMethod": "GET",
+      "path": "/v1/conversations",
+      "requestType": "ListConversationsParams",
+      "requestIn": "query"
+    },
+    {
+      "sdk": "conversations.listMessages",
+      "httpMethod": "GET",
+      "path": "/v1/conversations/{conversationId}/messages",
+      "requestType": "ListMessagesParams",
+      "requestIn": "query"
+    },
+    {
+      "sdk": "conversations.listAllMessages",
+      "httpMethod": "GET",
+      "path": "/v1/conversations/{conversationId}/messages",
+      "requestType": "ListMessagesParams",
+      "requestIn": "query"
+    },
+    {
+      "sdk": "conversations.sendMessage",
+      "httpMethod": "POST",
+      "path": "/v1/conversations/{conversationId}/messages",
+      "requestType": "SendConversationMessageParams",
+      "requestIn": "body"
+    },
+    {
+      "sdk": "customers.list",
+      "httpMethod": "GET",
+      "path": "/v1/customers",
+      "requestType": "ListCustomersParams",
+      "requestIn": "query"
+    },
+    {
+      "sdk": "customers.listAll",
+      "httpMethod": "GET",
+      "path": "/v1/customers",
+      "requestType": "ListCustomersParams",
+      "requestIn": "query"
+    },
+    {
+      "sdk": "products.list",
+      "httpMethod": "GET",
+      "path": "/v1/products"
+    },
+    {
+      "sdk": "products.create",
+      "httpMethod": "POST",
+      "path": "/v1/products",
+      "requestType": "ProductCreateParams",
+      "requestIn": "body"
+    },
+    {
+      "sdk": "products.retrieve",
+      "httpMethod": "GET",
+      "path": "/v1/products/{productId}"
+    },
+    {
+      "sdk": "products.update",
+      "httpMethod": "PUT",
+      "path": "/v1/products/{productId}",
+      "requestType": "ProductUpdateParams",
+      "requestIn": "body"
+    },
+    {
+      "sdk": "products.delete",
+      "httpMethod": "DELETE",
+      "path": "/v1/products/{productId}"
+    },
+    {
+      "sdk": "services.list",
+      "httpMethod": "GET",
+      "path": "/v1/services"
+    },
+    {
+      "sdk": "services.create",
+      "httpMethod": "POST",
+      "path": "/v1/services",
+      "requestType": "ServiceCreateParams",
+      "requestIn": "body"
+    },
+    {
+      "sdk": "services.retrieve",
+      "httpMethod": "GET",
+      "path": "/v1/services/{serviceId}"
+    },
+    {
+      "sdk": "services.update",
+      "httpMethod": "PUT",
+      "path": "/v1/services/{serviceId}",
+      "requestType": "ServiceUpdateParams",
+      "requestIn": "body"
+    },
+    {
+      "sdk": "services.delete",
+      "httpMethod": "DELETE",
+      "path": "/v1/services/{serviceId}"
+    },
+    {
+      "sdk": "faqs.list",
+      "httpMethod": "GET",
+      "path": "/v1/faqs"
+    },
+    {
+      "sdk": "faqs.create",
+      "httpMethod": "POST",
+      "path": "/v1/faqs",
+      "requestType": "FaqCreateParams",
+      "requestIn": "body"
+    },
+    {
+      "sdk": "faqs.retrieve",
+      "httpMethod": "GET",
+      "path": "/v1/faqs/{faqId}"
+    },
+    {
+      "sdk": "faqs.update",
+      "httpMethod": "PUT",
+      "path": "/v1/faqs/{faqId}",
+      "requestType": "FaqUpdateParams",
+      "requestIn": "body"
+    },
+    {
+      "sdk": "faqs.delete",
+      "httpMethod": "DELETE",
+      "path": "/v1/faqs/{faqId}"
+    }
+  ]
+}

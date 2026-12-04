@@ -1,11 +1,14 @@
 {
   "name": "@chatpilot/sdk",
   "version": "0.1.0",
-  "description": "Official TypeScript SDK for the ChatPilot External API and webhooks.",
+  "description": "Official TypeScript SDK for ChatPilot AI Chatbot API, customer conversations, sales automation and webhooks.",
   "license": "MIT",
   "type": "module",
-  "author": "ChatPilot",
-  "homepage": "https://chatpilot.vn",
+  "author": {
+    "name": "ChatPilot",
+    "url": "https://chatpilot.vn"
+  },
+  "homepage": "https://chatpilot.vn/docs/sdk",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/chatpilot-vn/chatpilot-sdk.git"
@@ -16,10 +19,26 @@
   },
   "keywords": [
     "chatpilot",
-    "sdk",
-    "webhook",
     "chatbot",
-    "ai"
+    "ai-chatbot",
+    "chatbot-api",
+    "chatbot-sdk",
+    "ai-chatbot-sdk",
+    "typescript",
+    "typescript-sdk",
+    "javascript",
+    "nodejs",
+    "nextjs",
+    "bun",
+    "deno",
+    "rest-api",
+    "webhooks",
+    "conversational-ai",
+    "customer-service",
+    "sales-automation",
+    "vietnamese",
+    "cloudflare-workers",
+    "edge"
   ],
   "engines": {
     "node": ">=18"
@@ -60,6 +79,11 @@
     "test": "vitest run && vitest run --config vitest.edge.config.ts",
     "test:watch": "vitest",
     "check:exports": "node scripts/check-exports.mjs",
+    "check:package": "node scripts/check-package.mjs",
+    "check:examples": "node scripts/check-examples.mjs",
+    "check:n8n": "node scripts/check-n8n.mjs",
+    "check:contract": "node scripts/check-contract.mjs",
+    "docs:api": "typedoc --options typedoc.json",
     "smoke": "node scripts/smoke.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version && node scripts/sync-version.mjs",
@@ -77,6 +101,7 @@
     "prettier": "^3.10.1",
     "tsup": "^8.5.1",
     "tsx": "^4.23.15",
+    "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^3.2.7"

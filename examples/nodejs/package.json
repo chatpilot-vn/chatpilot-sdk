@@ -1,0 +1,18 @@
+{
+  "name": "chatpilot-example-nodejs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test.ts"
+  },
+  "dependencies": {
+    "@chatpilot/sdk": "file:../.."
+  },
+  "devDependencies": {
+    "@types/node": "^22.17.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2"
+  }
+}

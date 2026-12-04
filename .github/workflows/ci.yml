@@ -32,4 +32,25 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: node scripts/check-exports.mjs
-      - run: npm pack --dry-run
+      - run: npm run check:package
+      - run: node scripts/create-github-release.mjs --self-test
+      - run: npm run check:contract
+
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:examples
+      - run: npm run check:n8n
+      - run: npm run docs:api
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-api-reference
+          path: docs/api
+          if-no-files-found: error

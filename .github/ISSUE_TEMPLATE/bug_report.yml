@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in the SDK, an example, or the docs does not match the API.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: SDK version
+      description: Output of `npm view @chatpilot/sdk version`, or the version in your lockfile.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options:
+        - Node.js 18
+        - Node.js 20
+        - Node.js 22
+        - Bun
+        - Deno
+        - Cloudflare Workers
+        - Vercel Edge
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the error class and status code. Do not paste API keys, webhook secrets, or customer payloads.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true

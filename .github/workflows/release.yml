@@ -11,6 +11,8 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
+  # id-token is required for npm provenance and for a future trusted-publisher setup.
+  # Publishing still uses the NPM_TOKEN secret until that publisher is configured.
   id-token: write
 
 jobs:

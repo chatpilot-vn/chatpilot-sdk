@@ -1,0 +1,79 @@
+:root {
+  color: #1c1915;
+  background: #f6f3ee;
+  font-family: Georgia, "Iowan Old Style", serif;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+h1 {
+  font-weight: 500;
+  font-size: 2.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.chat ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.chat li {
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  line-height: 1.45;
+}
+
+.chat li.user {
+  background: #e7e1d6;
+}
+
+.chat li.assistant {
+  background: #fff;
+  border: 1px solid #e2d9cc;
+}
+
+.chat form {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.chat textarea {
+  font: inherit;
+  padding: 0.75rem;
+  border: 1px solid #cfc6b8;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.chat button {
+  justify-self: start;
+  font: inherit;
+  background: #1c1915;
+  color: #f6f3ee;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+}
+
+.chat button:disabled {
+  opacity: 0.45;
+}
+
+.status {
+  color: #6d6458;
+}
+
+.error {
+  color: #8c2f2f;
+}
