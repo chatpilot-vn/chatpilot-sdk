@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: REST API documentation
+    url: https://chatpilot.vn/docs/api-integration
+    about: Request and response reference for the ChatPilot External API.
+  - name: Report a vulnerability
+    url: https://github.com/chatpilot-vn/chatpilot-sdk/security/advisories/new
+    about: Private report. Do not include live API keys, webhook secrets, or customer payloads.
+  - name: ChatPilot product support
+    url: https://chatpilot.vn
+    about: Account and product questions. Email support@ndevation.com.

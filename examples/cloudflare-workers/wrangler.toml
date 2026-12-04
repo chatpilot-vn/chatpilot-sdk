@@ -1,0 +1,8 @@
+name = "chatpilot-example-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Set secrets with `wrangler secret put`, not in this file.
+# CHATPILOT_API_KEY
+# CHATPILOT_WEBHOOK_SECRET

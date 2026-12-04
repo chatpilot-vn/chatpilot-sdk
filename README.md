@@ -1,16 +1,67 @@
-# @chatpilot/sdk
+<p align="center">
+  <a href="https://chatpilot.vn">
+    <img src="https://raw.githubusercontent.com/chatpilot-vn/chatpilot-sdk/main/.github/assets/chatpilot-logo.png" alt="ChatPilot" width="96" />
+  </a>
+</p>
 
-Official TypeScript SDK for the [ChatPilot External API](https://chatpilot.vn/docs/api-integration) and webhooks.
+<p align="center">
+  <a href="https://www.npmjs.com/package/@chatpilot/sdk"><img src="https://img.shields.io/npm/v/@chatpilot/sdk" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@chatpilot/sdk"><img src="https://img.shields.io/npm/dm/@chatpilot/sdk" alt="npm downloads" /></a>
+  <a href="https://github.com/chatpilot-vn/chatpilot-sdk/actions/workflows/ci.yml"><img src="https://github.com/chatpilot-vn/chatpilot-sdk/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></a>
+</p>
 
-The client runs on a server. An API key is a secret scoped to one Page (one shop or fanpage), so methods do not take a `pageId`. There are no runtime dependencies: the SDK uses `fetch` and Web Crypto.
+<p align="center">English · <a href="./README.vi.md">Tiếng Việt</a></p>
 
-Source and issues: [github.com/chatpilot-vn/chatpilot-sdk](https://github.com/chatpilot-vn/chatpilot-sdk).
+# ChatPilot SDK — AI Chatbot API for TypeScript
+
+ChatPilot SDK is the official TypeScript SDK for integrating [ChatPilot](https://chatpilot.vn) AI chatbot capabilities, customer conversations, product catalogs, services, FAQs, and webhooks into server-side applications.
+
+Use it when a shop already runs ChatPilot on Facebook, Instagram, Zalo, TikTok, or the web, and you need the same assistant inside your own backend: a checkout help bot, a CRM that reads the customer record ChatPilot already has, or an automation that files each new order. The client speaks to the [ChatPilot External API](https://chatpilot.vn/docs/api-integration). One API key is scoped to one Page (one shop or fanpage), so methods do not take a `pageId`.
+
+The SDK is open source and free to install. Calling the API counts against the shop's current [ChatPilot subscription](https://chatpilot.vn). Keep the API key on the server. The package has no runtime dependencies: it uses `fetch` and Web Crypto.
 
 ```bash
 npm install @chatpilot/sdk
 ```
 
-Node.js 18 or newer, Bun, Deno, and edge runtimes (Cloudflare Workers, Vercel Edge) are supported. Do not import this package from a browser. Constructing the client, or verifying a webhook, throws if both `window` and `document` exist. The package does not set `"browser": null`, because Cloudflare Workers also matches that export condition.
+Source and issues: [github.com/chatpilot-vn/chatpilot-sdk](https://github.com/chatpilot-vn/chatpilot-sdk). Package: [npmjs.com/package/@chatpilot/sdk](https://www.npmjs.com/package/@chatpilot/sdk).
+
+## What you can build
+
+- **AI replies in your own app.** `chat.send` posts an end-user message and waits for the assistant. The [Next.js starter](./examples/nextjs) keeps the key in a route handler.
+- **A webhook inbox.** ChatPilot posts `message.received`, `message.sent`, and `order.created`. The [webhook receiver](./examples/webhook-receiver) verifies the signature and skips duplicate deliveries.
+- **CRM sync.** Map the customer fields the API actually returns, then send a shop message with an idempotency key. See [crm-integration](./examples/crm-integration).
+- **Catalog sync.** Match products by SKU and skip rows that already came from another source system. See [product-sync](./examples/product-sync).
+- **Staff automations.** Import the [n8n workflows](./examples/n8n) to file orders in a sheet or notify Slack or Telegram.
+
+## Runtimes
+
+| Runtime              | Support                                                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Node.js 18 or newer  | Supported. CI tests 18, 20, and 22.                                                                           |
+| Bun                  | Supported. Install with `bun add @chatpilot/sdk`.                                                             |
+| Deno                 | Supported. Import `npm:@chatpilot/sdk`.                                                                       |
+| Cloudflare Workers   | Supported. See [examples/cloudflare-workers](./examples/cloudflare-workers).                                  |
+| Vercel Edge and Node | Webhook verification can run on the Edge runtime. Chat calls a model, so keep `chat.send` on a Node route.    |
+| Browsers             | Not supported. Constructing the client, or verifying a webhook, throws if both `window` and `document` exist. |
+
+The package does not set `"browser": null`, because Cloudflare Workers also matches that export condition.
+
+## Resources
+
+- Website: [chatpilot.vn](https://chatpilot.vn)
+- Developer hub: [chatpilot.vn/developers](https://chatpilot.vn/developers)
+- SDK docs: [chatpilot.vn/docs/sdk](https://chatpilot.vn/docs/sdk)
+- REST API: [chatpilot.vn/docs/api-integration](https://chatpilot.vn/docs/api-integration)
+- OpenAPI: [chatpilot.vn/openapi.json](https://chatpilot.vn/openapi.json)
+- Postman: [ChatPilot External API collection](https://chatpilot.vn/postman/chatpilot.postman_collection.json)
+- Example gallery: [chatpilot.vn/developers/examples](https://chatpilot.vn/developers/examples)
+- npm: [@chatpilot/sdk](https://www.npmjs.com/package/@chatpilot/sdk)
+- WordPress widget: [ChatPilot AI Chatbot Widget](https://wordpress.org/plugins/chatpilot-ai-chatbot-widget/)
+- Source examples in this repository: [examples/](./examples)
+
+Import the Postman collection and set the `apiKey` variable there. Do not commit a key. `npm run check:contract` compares `contract/sdk-operations.json` with the OpenAPI document. This repository does not keep a second copy of either file. See [docs/cross-repo.md](./docs/cross-repo.md).
 
 ## Quick start
 
@@ -32,6 +83,8 @@ for await (const conversation of client.conversations.listAll({ source: "api" })
 ```
 
 `ChatPilot` is also a named export. Every method takes `RequestOptions` as its last argument: `{ timeout?, signal?, maxRetries?, headers? }`.
+
+A runnable copy lives in [examples/nodejs](./examples/nodejs). `npm run smoke` lists one page of conversations with `CHATPILOT_API_KEY`. It does not call the chat endpoint, so it does not spend AI credit.
 
 ## Configuration
 
@@ -113,7 +166,7 @@ for await (const customer of client.customers.listAll({ source: "web" })) {
 }
 ```
 
-The API does not return `pageId` or internal notes.
+The API does not return `pageId` or internal notes. Customer writes are not part of this API: update the record in ChatPilot, or sync from the fields above into your own system.
 
 ## Products, services, and FAQs
 
@@ -236,7 +289,7 @@ if (isOrderCreatedEvent(event)) {
 
 ### Express
 
-Use `express.raw` so the body is not parsed first.
+Use `express.raw` so the body is not parsed first. The [webhook receiver](./examples/webhook-receiver) also deduplicates `event.id` and logs only the id and event name.
 
 ```ts
 import express from "express";
@@ -258,6 +311,8 @@ app.post("/webhooks/chatpilot", express.raw({ type: "application/json" }), async
 
 ### Next.js App Router
 
+Read the body with `request.text()` before doing anything else. [examples/nextjs](./examples/nextjs) includes this route and a chat page.
+
 ```ts
 import { constructWebhookEvent } from "@chatpilot/sdk/webhooks";
 
@@ -276,20 +331,51 @@ export async function POST(request: Request) {
 }
 ```
 
-Working copies live in `examples/express-webhook` and `examples/nextjs-webhook`.
+## Examples
+
+| Example                                             | What it shows                                                 | Runtime         |
+| --------------------------------------------------- | ------------------------------------------------------------- | --------------- |
+| [nodejs](./examples/nodejs)                         | Chat, paging conversations, typed errors                      | Node.js 18+     |
+| [nextjs](./examples/nextjs)                         | Chat UI with the key only on the server, plus a webhook route | Node.js, Vercel |
+| [nestjs](./examples/nestjs)                         | Injectable client, config, exception filter, raw-body webhook | Node.js 18+     |
+| [webhook-receiver](./examples/webhook-receiver)     | Signature, dedupe, message and order handling                 | Node.js 18+     |
+| [crm-integration](./examples/crm-integration)       | Map verified customer fields and confirm an order once        | Node.js 18+     |
+| [product-sync](./examples/product-sync)             | Upsert a catalog by SKU, including a paged source             | Node.js 18+     |
+| [cloudflare-workers](./examples/cloudflare-workers) | Webhook verification and chat on the Workers runtime          | workerd         |
+| [n8n](./examples/n8n)                               | Importable workflows for orders, sheets, chat, and CRM        | n8n             |
 
 ## Security
 
-- Keep the API key and webhook secret on the server. The client and the webhook helpers throw when they run in a browser.
+- Keep the API key and webhook secret on the server. Do not prefix either with `NEXT_PUBLIC_` or any other client-exposed env name. The client and the webhook helpers throw when they run in a browser.
 - Read the webhook body once, as raw text or bytes, and verify before `JSON.parse`.
 - Compare signatures with Web Crypto (`crypto.subtle.verify`), which this SDK does.
-- Deduplicate on `event.id`.
+- Deduplicate on `event.id`. Respond `2xx` before slow work so ChatPilot does not retry a delivery you already accepted.
+- Log event ids and event names. Do not log the raw body, the API key, the webhook secret, or customer message text.
 - The SDK does not follow redirects, so the API key is not forwarded to another host.
+- The SDK does not send telemetry.
 - Report vulnerabilities as described in [SECURITY.md](./SECURITY.md). Do not file a public issue that contains a key or a customer payload.
 
-## Compatibility notes
+## FAQ
 
+**Can I import this package in a browser or mobile app?**
+No. The API key is a Page secret. Put the SDK behind your own server route and give the browser only your session.
+
+**Does installing the SDK include API usage?**
+No. The package is MIT and free. Chat replies and catalog writes use the shop's ChatPilot plan. `chat.send` can spend AI credit. `npm run smoke` and `conversations.list` do not.
+
+**Why did one customer message create two replies?**
+The chat and shop-message routes are not idempotent unless the request carries `Idempotency-Key`. The SDK sends one for every POST and reuses it on retry. If you call `chat.send` twice yourself, that is two replies. Pass your own key when a webhook retry must not send a second shop message. See [examples/crm-integration](./examples/crm-integration).
+
+**How do I ignore a webhook ChatPilot delivers twice?**
+Store `event.id` before the side effect. The receiver retries up to 3 times when you are slow or not `2xx`. Unknown event names are safe to acknowledge; `constructWebhookEvent` does not throw on a new name.
+
+**What does a 429 mean?**
+The documented limit is 60 requests per 60 seconds per client IP, shared by every key from that IP. `RateLimitError.retryAfter` is set when the response has `Retry-After`. The SDK retries `429` within `maxRetries`.
+
+**Which Node versions work on the edge?**
 Node 20 and newer, Bun, Deno, and edge runtimes expose `globalThis.crypto`. Node 18 exposes Web Crypto as `node:crypto`.webcrypto. The SDK loads that lazily, without a static `node:` import, so an edge bundle does not depend on it.
+
+## Compatibility notes
 
 Vitest runs test code in a VM that cannot dynamic-import Node builtins. On Node 18, install Web Crypto in the Vitest setup file:
 
@@ -313,9 +399,7 @@ npm run typecheck
 npm run build
 ```
 
-`npm test` runs the suite on Node and on the Vitest edge-runtime environment. `examples/node-basic` and `examples/express-webhook` run after `npm run build`. See [CONTRIBUTING.md](./CONTRIBUTING.md).
-
-`npm run smoke` lists one page of conversations with `CHATPILOT_API_KEY`. It does not call the chat endpoint, so it does not spend AI credit.
+`npm test` runs the suite on Node and on the Vitest edge-runtime environment. Example projects run through `npm run check:examples` after `npm run build`. See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Status of the contract
 
@@ -323,6 +407,7 @@ Checked against [the public API docs](https://chatpilot.vn/docs/api-integration)
 
 - Production base URL is `https://api.chatpilot.vn`. A staging URL is not in those docs. Set `baseUrl` when you have one.
 - `lastMessage` and `counts` on `GET /v1/conversations` still have no fixed schema. The SDK types them loosely and does not drop extra fields.
+- The authoritative OpenAPI document is [chatpilot.vn/openapi.json](https://chatpilot.vn/openapi.json). `npm run check:contract` reports methods or request fields that drift from `contract/sdk-operations.json`.
 
 ## License
 

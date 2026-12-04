@@ -1,16 +1,67 @@
-# @chatpilot/sdk
+<p align="center">
+  <a href="https://chatpilot.vn">
+    <img src="https://raw.githubusercontent.com/chatpilot-vn/chatpilot-sdk/main/.github/assets/chatpilot-logo.png" alt="ChatPilot" width="96" />
+  </a>
+</p>
 
-SDK TypeScript chính thức cho [External API](https://chatpilot.vn/docs/api-integration) và webhook của ChatPilot.
+<p align="center">
+  <a href="https://www.npmjs.com/package/@chatpilot/sdk"><img src="https://img.shields.io/npm/v/@chatpilot/sdk" alt="phiên bản npm" /></a>
+  <a href="https://www.npmjs.com/package/@chatpilot/sdk"><img src="https://img.shields.io/npm/dm/@chatpilot/sdk" alt="lượt tải npm" /></a>
+  <a href="https://github.com/chatpilot-vn/chatpilot-sdk/actions/workflows/ci.yml"><img src="https://github.com/chatpilot-vn/chatpilot-sdk/actions/workflows/ci.yml/badge.svg" alt="trạng thái CI" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="giấy phép MIT" /></a>
+</p>
 
-Client chạy phía server. API key là bí mật, gắn với một Page (một shop hoặc fanpage), nên các method không nhận `pageId`. SDK không có dependency lúc chạy: chỉ dùng `fetch` và Web Crypto.
+<p align="center"><a href="./README.md">English</a> · Tiếng Việt</p>
 
-Mã nguồn và issue: [github.com/chatpilot-vn/chatpilot-sdk](https://github.com/chatpilot-vn/chatpilot-sdk).
+# ChatPilot SDK — API chatbot AI cho TypeScript
+
+ChatPilot SDK là SDK TypeScript chính thức để gắn khả năng chatbot AI của [ChatPilot](https://chatpilot.vn), hội thoại khách hàng, danh mục sản phẩm, dịch vụ, FAQ và webhook vào ứng dụng phía server.
+
+Dùng SDK khi shop đã chạy ChatPilot trên Facebook, Instagram, Zalo, TikTok hoặc web, và bạn cần cùng một trợ lý trong backend của mình: bot hỗ trợ thanh toán, CRM đọc hồ sơ khách mà ChatPilot đã có, hoặc tự động ghi mỗi đơn mới. Client gọi [External API của ChatPilot](https://chatpilot.vn/docs/api-integration). Một API key gắn với một Page (một shop hoặc fanpage), nên các method không nhận `pageId`.
+
+SDK là mã nguồn mở và cài đặt miễn phí. Lượt gọi API tính theo [gói ChatPilot](https://chatpilot.vn) hiện tại của shop. Giữ API key trên server. Package không có dependency lúc chạy: chỉ dùng `fetch` và Web Crypto.
 
 ```bash
 npm install @chatpilot/sdk
 ```
 
-Hỗ trợ Node.js 18 trở lên, Bun, Deno và edge runtime (Cloudflare Workers, Vercel Edge). Đừng import package này trong trình duyệt. Tạo client hoặc xác minh webhook sẽ ném lỗi nếu cùng lúc có `window` và `document`. Package không đặt `"browser": null`, vì Cloudflare Workers cũng khớp điều kiện export đó.
+Mã nguồn và issue: [github.com/chatpilot-vn/chatpilot-sdk](https://github.com/chatpilot-vn/chatpilot-sdk). Package: [npmjs.com/package/@chatpilot/sdk](https://www.npmjs.com/package/@chatpilot/sdk).
+
+## Bạn có thể làm gì
+
+- **Trả lời AI trong ứng dụng của bạn.** `chat.send` gửi tin nhắn người dùng và chờ trợ lý. [Ví dụ Next.js](./examples/nextjs) giữ key trong route handler.
+- **Hộp thư webhook.** ChatPilot gửi `message.received`, `message.sent` và `order.created`. [Bộ nhận webhook](./examples/webhook-receiver) kiểm tra chữ ký và bỏ qua lần giao trùng.
+- **Đồng bộ CRM.** Ánh xạ đúng các trường khách hàng API trả về, rồi gửi tin nhắn shop với idempotency key. Xem [crm-integration](./examples/crm-integration).
+- **Đồng bộ danh mục.** Khớp sản phẩm theo SKU và bỏ qua dòng đã đến từ phần mềm nguồn khác. Xem [product-sync](./examples/product-sync).
+- **Tự động hóa cho nhân viên.** Import [workflow n8n](./examples/n8n) để ghi đơn vào sheet hoặc báo Slack hay Telegram.
+
+## Runtime
+
+| Runtime             | Hỗ trợ                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------- |
+| Node.js 18 trở lên  | Có. CI chạy 18, 20 và 22.                                                                    |
+| Bun                 | Có. Cài bằng `bun add @chatpilot/sdk`.                                                       |
+| Deno                | Có. Import `npm:@chatpilot/sdk`.                                                             |
+| Cloudflare Workers  | Có. Xem [examples/cloudflare-workers](./examples/cloudflare-workers).                        |
+| Vercel Edge và Node | Xác minh webhook có thể chạy trên Edge. Chat gọi model, nên giữ `chat.send` trên route Node. |
+| Trình duyệt         | Không. Tạo client hoặc xác minh webhook sẽ ném lỗi nếu cùng lúc có `window` và `document`.   |
+
+Package không đặt `"browser": null`, vì Cloudflare Workers cũng khớp điều kiện export đó.
+
+## Tài nguyên
+
+- Website: [chatpilot.vn](https://chatpilot.vn)
+- Cổng developer: [chatpilot.vn/developers](https://chatpilot.vn/developers)
+- Tài liệu SDK: [chatpilot.vn/docs/sdk](https://chatpilot.vn/docs/sdk)
+- REST API: [chatpilot.vn/docs/api-integration](https://chatpilot.vn/docs/api-integration)
+- OpenAPI: [chatpilot.vn/openapi.json](https://chatpilot.vn/openapi.json)
+- Postman: [bộ sưu tập ChatPilot External API](https://chatpilot.vn/postman/chatpilot.postman_collection.json)
+- Thư viện ví dụ: [chatpilot.vn/developers/examples](https://chatpilot.vn/developers/examples)
+- npm: [@chatpilot/sdk](https://www.npmjs.com/package/@chatpilot/sdk)
+- Widget WordPress: [ChatPilot AI Chatbot Widget](https://wordpress.org/plugins/chatpilot-ai-chatbot-widget/)
+- Mã ví dụ trong repository này: [examples/](./examples)
+
+Import bộ Postman và đặt biến `apiKey` trong Postman. Đừng commit key. `npm run check:contract` so `contract/sdk-operations.json` với tài liệu OpenAPI. Repository này không giữ bản sao thứ hai của hai file đó. Xem [docs/cross-repo.md](./docs/cross-repo.md).
 
 ## Bắt đầu nhanh
 
@@ -31,32 +82,34 @@ for await (const conversation of client.conversations.listAll({ source: "api" })
 }
 ```
 
-`ChatPilot` cũng là named export. Mọi method nhận `RequestOptions` ở tham số cuối: `{ timeout?, signal?, maxRetries?, headers? }`.
+`ChatPilot` cũng là named export. Mọi method nhận `RequestOptions` ở đối số cuối: `{ timeout?, signal?, maxRetries?, headers? }`.
+
+Bản chạy được nằm ở [examples/nodejs](./examples/nodejs). `npm run smoke` liệt kê một trang hội thoại với `CHATPILOT_API_KEY`. Lệnh này không gọi endpoint chat, nên không tốn credit AI.
 
 ## Cấu hình
 
-| Tuỳ chọn         | Mặc định                                         | Ý nghĩa                                                                    |
-| ---------------- | ------------------------------------------------ | -------------------------------------------------------------------------- |
-| `apiKey`         | `process.env.CHATPILOT_API_KEY` khi có `process` | Gửi bằng header `X-API-Key`. Server cũng nhận `Authorization: Bearer`.     |
-| `baseUrl`        | `https://api.chatpilot.vn`                       | Origin production trong docs public. Truyền origin staging vào đây khi có. |
-| `timeout`        | `60000`                                          | Mili-giây cho một lần gọi. Chat gọi model nên mặc định khá cao.            |
-| `maxRetries`     | `2`                                              | Số lần thử lại sau lần đầu (tổng cộng ba lần).                             |
-| `fetch`          | `fetch` toàn cục                                 | Dùng cho proxy hoặc test.                                                  |
-| `defaultHeaders` | không                                            | Nằm dưới header của từng request. `X-API-Key` luôn là key của client.      |
+| Tuỳ chọn         | Mặc định                                         | Mô tả                                                                         |
+| ---------------- | ------------------------------------------------ | ----------------------------------------------------------------------------- |
+| `apiKey`         | `process.env.CHATPILOT_API_KEY` khi có `process` | Gửi bằng `X-API-Key`. Server cũng nhận `Authorization: Bearer`.               |
+| `baseUrl`        | `https://api.chatpilot.vn`                       | Origin production trong tài liệu công khai. Truyền origin staging khi bạn có. |
+| `timeout`        | `60000`                                          | Mili-giây cho một lần thử. Chat gọi model, nên mặc định cao.                  |
+| `maxRetries`     | `2`                                              | Số lần thử lại sau lần đầu (tổng cộng ba lần).                                |
+| `fetch`          | `fetch` toàn cục                                 | Inject proxy hoặc test double.                                                |
+| `defaultHeaders` | không                                            | Gộp bên dưới header của từng request. `X-API-Key` luôn là key của client.     |
 
-Định dạng key là `cpk_` cộng 48 ký tự hex. SDK chỉ kiểm tra key có được truyền hay không. Key không bao giờ xuất hiện trong message lỗi.
+Định dạng key là `cpk_` cộng 48 ký tự hex. SDK chỉ kiểm tra key đã được cung cấp. Key không bao giờ xuất hiện trong thông báo lỗi.
 
-Mỗi request gửi `X-ChatPilot-SDK: js/<version>`. Trên Node còn gửi `User-Agent: chatpilot-sdk/<version>`. API từ chối field lạ trong body, nên SDK chỉ copy các field đã khai báo. Field lạ trong response được giữ nguyên.
+Request gửi `X-ChatPilot-SDK: js/<version>`. Trên Node còn gửi `User-Agent: chatpilot-sdk/<version>`. API từ chối field lạ trong body, nên SDK chỉ copy field đã khai báo. Field lạ trong response được giữ nguyên.
 
-Ngày giờ trong response giữ nguyên chuỗi ISO 8601.
+Ngày trong response giữ dạng chuỗi ISO 8601.
 
 `ConversationSource` là `"facebook" | "instagram" | "zalo" | "tiktok" | "web" | "api"`.
 
-Docs public mô tả giới hạn là **60 request / 60 giây / IP client**, dùng chung cho mọi key từ IP đó. Vượt hạn trả `429`.
+Tài liệu công khai mô tả giới hạn **60 request / 60 giây / IP client**, dùng chung cho mọi key từ IP đó. Vượt ngưỡng trả về `429`.
 
 ## Chat
 
-`POST /v1/chat/messages` gửi tin của người dùng cuối và đợi AI trả lời. Hội thoại `source: "api"` được tạo theo `senderId` khi chưa có.
+`POST /v1/chat/messages` gửi tin nhắn người dùng cuối và chờ AI. Thread `source: "api"` được tạo cho `senderId` khi cần.
 
 ```ts
 const reply = await client.chat.send({
@@ -66,12 +119,12 @@ const reply = await client.chat.send({
   senderInfo: { name: "Nguyễn Văn A", phone: "0900000000" },
 });
 // reply.conversationId
-// reply.messages — tin assistant, có thể rỗng, có thể nhiều tin
+// reply.messages — tin nhắn trợ lý, có thể rỗng, có thể nhiều hơn một
 ```
 
-Docs public yêu cầu URL ảnh **https** công khai. SDK chuyển nguyên mảng và không kiểm tra scheme.
+Tài liệu công khai yêu cầu URL ảnh **https** công khai. SDK chuyển tiếp mảng và không kiểm tra scheme.
 
-`400` ở route này có thể là hết credit AI, hoặc AI đang tạm dừng với hội thoại đó. Body là câu thông báo, không có mã lỗi riêng.
+`400` trên route này có thể là hết credit AI, hoặc AI đang tạm dừng trên thread đó. Body là chuỗi thông báo, không phải mã lỗi riêng.
 
 ## Hội thoại
 
@@ -83,18 +136,18 @@ for await (const conversation of client.conversations.listAll({ source: "zalo" }
 }
 
 const history = await client.conversations.listMessages("conv_123", { limit: 50 });
-// Trang 1 là trang mới nhất. Trong một trang, tin xếp từ mới đến cũ.
+// Trang 1 là trang mới nhất. Tin nhắn trong một trang xếp mới nhất trước.
 
 await client.conversations.sendMessage("conv_123", {
   content: "Đơn đã giao — cảm ơn bạn.",
 });
 ```
 
-`imageUrls` của `sendMessage` chỉ gửi được khi hội thoại có source `"api"`. Lần gọi này gửi với vai trò shop và không gọi AI.
+`imageUrls` trên `sendMessage` chỉ được gửi khi nguồn hội thoại là `"api"`. Lần gọi này gửi với tư cách shop và không gọi AI.
 
-`lastMessage` và `counts` chưa có shape ổn định. `lastMessage` kiểu `unknown`. `counts` kiểu `Record<string, number>`.
+`lastMessage` và `counts` chưa có hình dạng ổn định. `lastMessage` là `unknown`. `counts` là `Record<string, number>`.
 
-Hội thoại không thuộc Page của key trả `404`.
+Thread không thuộc Page này trả về `404`.
 
 Lỗi gửi kênh:
 
@@ -113,11 +166,11 @@ for await (const customer of client.customers.listAll({ source: "web" })) {
 }
 ```
 
-API không trả `pageId` hay ghi chú nội bộ.
+API không trả `pageId` hay ghi chú nội bộ. API này không có API ghi khách hàng: sửa hồ sơ trong ChatPilot, hoặc đồng bộ các trường ở trên vào hệ thống của bạn.
 
 ## Sản phẩm, dịch vụ và FAQ
 
-List trả về **mảng**, không phân trang. Tạo, lấy một bản ghi, sửa và xoá khớp các path REST. Lệnh sửa chỉ gửi field bạn truyền. `order: 0` và `isActive: false` vẫn được gửi. `DELETE` trả `{ success: true }`.
+Endpoint danh sách trả về **mảng**, không phải trang. Tạo, lấy, sửa và xoá khớp đường dẫn REST. Update chỉ gửi field bạn truyền. `order: 0` và `isActive: false` vẫn được gửi. `DELETE` trả về `{ success: true }`.
 
 ```ts
 const product = await client.products.create({
@@ -134,7 +187,7 @@ await client.faqs.create({
 });
 ```
 
-Tạo bản ghi khi gói đã đầy trả `403`. Sản phẩm đồng bộ (`source` khác `"local"`, ví dụ `"sapo"`) phải sửa ở hệ thống nguồn. SDK không hard-code trần số ảnh sản phẩm; server kiểm theo gói. Dịch vụ tối đa 3 ảnh.
+Tạo bản ghi khi gói đã đầy trả về `403`. Sản phẩm đồng bộ (`source` khác `"local"`, ví dụ `"sapo"`) được sửa ở phần mềm nguồn. SDK không gắn cứng giới hạn số ảnh sản phẩm; server áp theo gói. Dịch vụ nhận tối đa 3 ảnh.
 
 ## Lỗi
 
@@ -168,39 +221,39 @@ try {
 }
 ```
 
-Lỗi validate có dạng `{ statusCode, message: string | string[], error }`. Khi `message` là mảng, `error.message` nối bằng `"; "` và `error.messages` giữ mảng gốc. Lỗi kênh có dạng `{ code, message }` và vẫn có HTTP status. `error.body` là payload thô. `error.headers` là map chữ thường.
+Lỗi validate có dạng `{ statusCode, message: string | string[], error }`. Khi `message` là mảng, `error.message` nối bằng `"; "` và `error.messages` giữ mảng gốc. Lỗi kênh có dạng `{ code, message }` và vẫn mang HTTP status. `error.body` là payload thô. `error.headers` là map chữ thường.
 
-Một số status khác:
+Status khác:
 
-- `401` — thiếu key, key sai, hoặc đã thu hồi
-- `403` — Page không hoạt động, AI tắt, gói hoặc chủ Page không hợp lệ, hoặc hết slot catalog
-- `400` với `IDEMPOTENCY_KEY_INVALID` — key không phải 1–255 ký tự ASCII in được
+- `401` — thiếu key, sai key, hoặc key đã thu hồi
+- `403` — Page không hoạt động, AI tắt, gói hoặc chủ không đủ điều kiện, hoặc hết hạn mức danh mục
+- `400` với `IDEMPOTENCY_KEY_INVALID` — idempotency key không phải 1–255 ký tự ASCII in được
 - `409` `IDEMPOTENCY_REQUEST_IN_PROGRESS` — request đầu với key đó vẫn đang chạy
-- `422` `IDEMPOTENCY_KEY_REUSED` — cùng key nhưng path hoặc body khác
+- `422` `IDEMPOTENCY_KEY_REUSED` — cùng key được gửi với path hoặc body khác
 
 ## Thử lại và idempotency
 
-SDK tự thử lại khi lỗi mạng, timeout, `429`, và `502` / `503` / `504` với `GET`, `PUT`, `DELETE`. `500` không thử lại.
+SDK thử lại lỗi mạng, timeout, `429` và `502` / `503` / `504` cho `GET`, `PUT` và `DELETE`. `500` không được thử lại.
 
-Mọi `POST` được gắn `Idempotency-Key` (một UUID), trừ khi bạn truyền key trong `headers` hoặc `defaultHeaders`. Lần thử lại của cùng một lần gọi dùng lại key đó. Có key thì `POST` được thử lại khi lỗi mạng, timeout, `429`, và `502` / `503` / `504`. `409` `IDEMPOTENCY_REQUEST_IN_PROGRESS` sẽ đợi rồi thử lại cùng key. `422` không bao giờ thử lại.
+Mọi `POST` nhận `Idempotency-Key` (một UUID) trừ khi bạn truyền key trong `headers` hoặc `defaultHeaders`. Cùng key được dùng lại khi thử lại lần gọi đó. Khi có key, `POST` được thử lại với lỗi mạng, timeout, `429` và `502` / `503` / `504`. `409` `IDEMPOTENCY_REQUEST_IN_PROGRESS` chờ rồi thử lại cùng key. `422` không bao giờ được thử lại.
 
-Response phát lại có header `Idempotency-Replayed: true` và cùng body với lần thành công trước. API lưu 24 giờ theo từng key.
+Lần thành công phát lại gồm `Idempotency-Replayed: true` và body gốc. API lưu 24 giờ cho mỗi key.
 
-Backoff là hàm mũ có jitter. Header `Retry-After` thay cho backoff. Thời gian chờ bị giới hạn ở 60 giây. Truyền `signal` để huỷ lần gọi và thời gian chờ. Request bị huỷ thì không thử lại.
+Backoff là hàm mũ có jitter, và header `Retry-After` thay backoff. Thời gian chờ tối đa 60 giây. Truyền `signal` để huỷ một lần thử và thời gian chờ. Request đã abort không được thử lại.
 
-Đừng tắt idempotency key với `POST /v1/chat/messages` hoặc `POST /v1/conversations/:id/messages`. POST thử lại khi không có key sẽ tạo thêm một câu trả lời AI (trừ credit lần nữa) hoặc gửi trùng tin của shop. SDK không tự thử lại các lệnh đó nếu không có key.
+Đừng tắt idempotency key cho `POST /v1/chat/messages` hoặc `POST /v1/conversations/:id/messages`. POST thử lại không có key sẽ tạo câu trả lời AI thứ hai (và trừ credit hai lần) hoặc gửi tin nhắn shop thứ hai. SDK không thử lại các lần gọi đó trừ khi đã gửi key.
 
 ## Webhook
 
-Cấu hình `webhookUrl` và `webhookSecret` trên API token trong dashboard ChatPilot. ChatPilot `POST` JSON với `User-Agent: ChatPilot-Webhook/1.0`, `X-Webhook-Id` và `X-Webhook-Attempt`. Cần trả `2xx` trong 10 giây. Server thử lại tối đa 3 lần. Cùng một `id` có thể đến nhiều lần; hãy bỏ qua `id` đã xử lý.
+Cấu hình `webhookUrl` và `webhookSecret` trên API token trong dashboard ChatPilot. ChatPilot `POST` JSON với `User-Agent: ChatPilot-Webhook/1.0`, `X-Webhook-Id` và `X-Webhook-Attempt`. Trả `2xx` trong 10 giây. Server thử lại tối đa 3 lần. Cùng một `id` có thể đến hơn một lần; bỏ qua id bạn đã xử lý.
 
 Khi có secret, header chữ ký là:
 
 ```text
-X-ChatPilot-Signature: t=<unix giây>,v1=<hex hmac>
+X-ChatPilot-Signature: t=<unix seconds>,v1=<hex hmac>
 ```
 
-`v1` là HMAC-SHA256 của chuỗi `t + "." + rawBody`, khoá là secret. `t` là thời điểm của lần gửi đó, không phải `timestamp` trong body. Phải xác minh trên raw body. `JSON.parse` rồi stringify lại có thể đổi byte và làm sai chữ ký. Header cũ `X-Webhook-Signature: sha256=<hmac của raw body>` vẫn được gửi. SDK kiểm tra header mới.
+`v1` là HMAC-SHA256 của `t + "." + rawBody`, khoá bằng secret. `t` là thời điểm của lần giao đó, không phải `timestamp` trong body. Xác minh đúng byte thô. Parse rồi stringify JSON có thể đổi byte và làm chữ ký sai. Header cũ `X-Webhook-Signature: sha256=<hmac của raw body>` vẫn được gửi. SDK này kiểm tra header mới.
 
 ```ts
 import { constructWebhookEvent, verifyWebhookSignature } from "@chatpilot/sdk/webhooks";
@@ -215,7 +268,7 @@ const ok = await verifyWebhookSignature({
 const event = await constructWebhookEvent({ payload: rawBody, signature: header, secret });
 ```
 
-`constructWebhookEvent` ném `WebhookSignatureError` khi thiếu chữ ký, chữ ký sai định dạng, quá hạn, hoặc không khớp, và khi body không phải JSON có `id`, `event`, `timestamp` kiểu string. Tên event lạ được trả về, không ném lỗi.
+`constructWebhookEvent` ném `WebhookSignatureError` khi chữ ký thiếu, sai định dạng, hết hạn hoặc không khớp, và khi body không phải phong bì JSON với `id`, `event` và `timestamp` kiểu chuỗi. Tên sự kiện chưa biết được trả về và không ném lỗi.
 
 ```ts
 import { isMessageReceivedEvent, isOrderCreatedEvent } from "@chatpilot/sdk/webhooks";
@@ -228,15 +281,15 @@ if (isOrderCreatedEvent(event)) {
 }
 ```
 
-| Event              | Khi nào                                                                                                               |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `message.received` | Khách gửi tin trên bất kỳ kênh nào. `data.role` là `"user"`.                                                          |
-| `message.sent`     | Shop hoặc AI gửi tin, gồm cả câu trả lời từ `chat.send` và `conversations.sendMessage`. `data.role` là `"assistant"`. |
-| `order.created`    | Có đơn hoặc lịch hẹn mới. Dùng `event.id` để bỏ trùng. `bookingId` là id đơn.                                         |
+| Sự kiện            | Khi nào                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `message.received` | Tin nhắn khách trên mọi kênh. `data.role` là `"user"`.                                                              |
+| `message.sent`     | Tin nhắn shop hoặc AI, gồm câu trả lời từ `chat.send` và `conversations.sendMessage`. `data.role` là `"assistant"`. |
+| `order.created`    | Một booking hoặc đơn được tạo. Dùng `event.id` để khử trùng. `bookingId` là id đơn.                                 |
 
 ### Express
 
-Dùng `express.raw` để body chưa bị parse.
+Dùng `express.raw` để body không bị parse trước. [Bộ nhận webhook](./examples/webhook-receiver) còn khử trùng `event.id` và chỉ ghi log id cùng tên sự kiện.
 
 ```ts
 import express from "express";
@@ -258,6 +311,8 @@ app.post("/webhooks/chatpilot", express.raw({ type: "application/json" }), async
 
 ### Next.js App Router
 
+Đọc body bằng `request.text()` trước khi làm việc khác. [examples/nextjs](./examples/nextjs) gồm route này và một trang chat.
+
 ```ts
 import { constructWebhookEvent } from "@chatpilot/sdk/webhooks";
 
@@ -276,22 +331,53 @@ export async function POST(request: Request) {
 }
 ```
 
-Bản chạy được nằm ở `examples/express-webhook` và `examples/nextjs-webhook`.
+## Ví dụ
+
+| Ví dụ                                               | Nội dung                                                  | Runtime         |
+| --------------------------------------------------- | --------------------------------------------------------- | --------------- |
+| [nodejs](./examples/nodejs)                         | Chat, phân trang hội thoại, lỗi có kiểu                   | Node.js 18+     |
+| [nextjs](./examples/nextjs)                         | Giao diện chat, key chỉ ở server, kèm route webhook       | Node.js, Vercel |
+| [nestjs](./examples/nestjs)                         | Client injectable, cấu hình, bộ lọc lỗi, webhook raw body | Node.js 18+     |
+| [webhook-receiver](./examples/webhook-receiver)     | Chữ ký, khử trùng, xử lý tin nhắn và đơn                  | Node.js 18+     |
+| [crm-integration](./examples/crm-integration)       | Ánh xạ trường khách đã xác minh và xác nhận đơn một lần   | Node.js 18+     |
+| [product-sync](./examples/product-sync)             | Upsert danh mục theo SKU, gồm nguồn có phân trang         | Node.js 18+     |
+| [cloudflare-workers](./examples/cloudflare-workers) | Xác minh webhook và chat trên Workers                     | workerd         |
+| [n8n](./examples/n8n)                               | Workflow import được cho đơn, sheet, chat và CRM          | n8n             |
 
 ## Bảo mật
 
-- Giữ API key và webhook secret trên server. Client và helper webhook ném lỗi khi chạy trong trình duyệt.
-- Đọc body webhook một lần, dạng text hoặc byte thô, và xác minh trước khi `JSON.parse`.
-- So sánh chữ ký bằng Web Crypto (`crypto.subtle.verify`). SDK làm việc đó.
-- Bỏ trùng theo `event.id`.
+- Giữ API key và webhook secret trên server. Đừng đặt tiền tố `NEXT_PUBLIC_` hay tên biến nào lộ ra client. Client và helper webhook ném lỗi khi chạy trong trình duyệt.
+- Đọc body webhook một lần, dạng text hoặc byte thô, và xác minh trước `JSON.parse`.
+- So sánh chữ ký bằng Web Crypto (`crypto.subtle.verify`), đúng như SDK này làm.
+- Khử trùng theo `event.id`. Trả `2xx` trước việc chậm để ChatPilot không gửi lại lần giao bạn đã nhận.
+- Chỉ ghi log id và tên sự kiện. Đừng ghi body thô, API key, webhook secret, hoặc nội dung tin nhắn khách.
 - SDK không theo redirect, nên API key không bị chuyển sang host khác.
-- Báo lỗ hổng theo [SECURITY.md](./SECURITY.md). Đừng mở issue công khai có chứa key hoặc dữ liệu khách.
+- SDK không gửi telemetry.
+- Báo lỗ hổng theo [SECURITY.md](./SECURITY.md). Đừng mở issue công khai có key hoặc payload khách hàng.
 
-## Tương thích
+## Câu hỏi thường gặp
 
-Node 20 trở lên, Bun, Deno và edge runtime có `globalThis.crypto`. Node 18 để Web Crypto ở `node:crypto`.webcrypto. SDK tải bản đó khi cần, không import tĩnh `node:`, nên bundle edge không phụ thuộc vào nó.
+**Tôi import package này trong trình duyệt hoặc app mobile được không?**
+Không. API key là bí mật của Page. Đặt SDK sau route server của bạn và chỉ đưa session của bạn cho trình duyệt.
 
-Vitest chạy test trong VM và không dynamic-import được builtin của Node. Trên Node 18, gắn Web Crypto trong file setup của Vitest:
+**Cài SDK đã gồm quyền dùng API chưa?**
+Chưa. Package theo MIT và miễn phí. Câu trả lời chat và lần ghi danh mục dùng gói ChatPilot của shop. `chat.send` có thể tốn credit AI. `npm run smoke` và `conversations.list` thì không.
+
+**Vì sao một tin nhắn khách tạo hai câu trả lời?**
+Route chat và tin nhắn shop không idempotent nếu request không có `Idempotency-Key`. SDK gửi một key cho mọi POST và dùng lại khi thử lại. Nếu bạn tự gọi `chat.send` hai lần, đó là hai câu trả lời. Truyền key của bạn khi webhook gửi lại không được gửi tin nhắn shop lần thứ hai. Xem [examples/crm-integration](./examples/crm-integration).
+
+**Làm sao bỏ qua webhook ChatPilot giao hai lần?**
+Lưu `event.id` trước side effect. Bên gửi thử lại tối đa 3 lần khi bạn chậm hoặc không trả `2xx`. Tên sự kiện lạ vẫn nên xác nhận; `constructWebhookEvent` không ném lỗi với tên mới.
+
+**429 nghĩa là gì?**
+Giới hạn trong tài liệu là 60 request mỗi 60 giây cho mỗi IP client, dùng chung mọi key từ IP đó. `RateLimitError.retryAfter` có giá trị khi response có `Retry-After`. SDK thử lại `429` trong `maxRetries`.
+
+**Node nào chạy được trên edge?**
+Node 20 trở lên, Bun, Deno và edge runtime có `globalThis.crypto`. Node 18 có Web Crypto ở `node:crypto`.webcrypto. SDK nạp phần đó khi cần, không import tĩnh `node:`, nên bundle edge không phụ thuộc vào nó.
+
+## Ghi chú tương thích
+
+Vitest chạy test trong VM không dynamic-import được builtin của Node. Trên Node 18, gắn Web Crypto trong file setup của Vitest:
 
 ```ts
 import { webcrypto } from "node:crypto";
@@ -301,7 +387,7 @@ if (!globalThis.crypto) {
 }
 ```
 
-Node 20 trở lên đã có global này, kể cả khi chạy Vitest.
+Node 20 trở lên đã có global, kể cả khi chạy Vitest.
 
 ## Phát triển
 
@@ -313,16 +399,15 @@ npm run typecheck
 npm run build
 ```
 
-`npm test` chạy trên Node và trên môi trường edge-runtime của Vitest. `examples/node-basic` và `examples/express-webhook` chạy sau `npm run build`. Xem [CONTRIBUTING.md](./CONTRIBUTING.md).
+`npm test` chạy trên Node và trên môi trường edge-runtime của Vitest. Các ví dụ chạy qua `npm run check:examples` sau `npm run build`. Xem [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-`npm run smoke` liệt kê một trang hội thoại với `CHATPILOT_API_KEY`. Script không gọi endpoint chat nên không trừ credit AI.
+## Trạng thái hợp đồng API
 
-## Những điểm còn mở của hợp đồng
+Đối chiếu với [tài liệu API công khai](https://chatpilot.vn/docs/api-integration) khi SDK này được viết:
 
-Đã đối chiếu với [docs API public](https://chatpilot.vn/docs/api-integration) lúc viết SDK:
-
-- Base URL production là `https://api.chatpilot.vn`. Docs đó không có URL staging. Truyền `baseUrl` khi team cung cấp.
-- `lastMessage` và `counts` của `GET /v1/conversations` chưa có schema cố định. SDK để kiểu lỏng và không bỏ field thừa.
+- Base URL production là `https://api.chatpilot.vn`. Tài liệu đó không có URL staging. Đặt `baseUrl` khi bạn có.
+- `lastMessage` và `counts` trên `GET /v1/conversations` vẫn chưa có schema cố định. SDK kiểu hoá lỏng và không bỏ field thêm.
+- Tài liệu OpenAPI chính thức là [chatpilot.vn/openapi.json](https://chatpilot.vn/openapi.json). `npm run check:contract` báo method hoặc field request lệch khỏi `contract/sdk-operations.json`.
 
 ## Giấy phép
 

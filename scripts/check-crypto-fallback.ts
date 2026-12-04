@@ -1,7 +1,7 @@
 import { getWebCrypto, resetWebCryptoCache } from "../src/runtime/crypto.js";
 
 const descriptor = Object.getOwnPropertyDescriptor(globalThis, "crypto");
-if (!descriptor?.configurable) {
+if (descriptor && !descriptor.configurable) {
   throw new Error("crypto is not configurable");
 }
 
@@ -21,6 +21,7 @@ try {
   console.log("fallback-ok");
 } finally {
   proc.getBuiltinModule = builtin;
-  Object.defineProperty(globalThis, "crypto", descriptor);
+  if (descriptor) Object.defineProperty(globalThis, "crypto", descriptor);
+  else delete globalThis.crypto;
   resetWebCryptoCache();
 }
