@@ -55,6 +55,9 @@ jobs:
           publish: npm run release
           commit: "chore: version packages"
           title: "chore: version packages"
+          # This action otherwise creates the GitHub Release for the new tag.
+          # The next step writes the changelog notes, and a second create returns 422.
+          createGithubReleases: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
