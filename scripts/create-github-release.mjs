@@ -32,6 +32,9 @@ if (isDirectRun) {
     const tag = `v${pkg.version}`;
     const notesPath = writeNotes(pkg, changelog);
     const title = `${pkg.name} ${tag}`;
+    // changesets only pushes the tag when it also opens the GitHub Release.
+    // This workflow creates the release itself, so the tag has to be published first.
+    pushTag(tag, process.env.GITHUB_SHA ?? "HEAD");
     if (githubReleaseExists(tag)) {
       execFileSync("gh", ["release", "edit", tag, "--title", title, "--notes-file", notesPath], {
         stdio: "inherit",
@@ -55,6 +58,17 @@ if (isDirectRun) {
       { stdio: "inherit" },
     );
   }
+}
+
+function pushTag(tag, target) {
+  try {
+    execFileSync("git", ["rev-parse", "--verify", "--quiet", `refs/tags/${tag}`], {
+      stdio: "ignore",
+    });
+  } catch {
+    execFileSync("git", ["tag", tag, target], { stdio: "inherit" });
+  }
+  execFileSync("git", ["push", "origin", `refs/tags/${tag}`], { stdio: "inherit" });
 }
 
 function githubReleaseExists(tag) {
