@@ -77,4 +77,30 @@ describe("ChatPilot", () => {
     );
     expect(calls).toBe(2);
   });
+
+  it("calls the default fetch with the global receiver", async () => {
+    const original = globalThis.fetch;
+    let seenUrl = "";
+    globalThis.fetch = function (this: unknown, input: RequestInfo | URL) {
+      if (this !== globalThis) throw new TypeError("Illegal invocation");
+      seenUrl = input instanceof URL ? input.href : String(input);
+      return Promise.resolve(
+        Response.json({
+          conversationId: "conv_1",
+          messages: [{ role: "assistant", content: "ok" }],
+        }),
+      );
+    } as typeof fetch;
+    try {
+      const reply = await new ChatPilot({
+        apiKey: API_KEY,
+        baseUrl: BASE_URL,
+        maxRetries: 0,
+      }).chat.send({ senderId: "user_1", message: "hello" });
+      expect(reply.conversationId).toBe("conv_1");
+      expect(seenUrl).toBe(`${BASE_URL}/v1/chat/messages`);
+    } finally {
+      globalThis.fetch = original;
+    }
+  });
 });
