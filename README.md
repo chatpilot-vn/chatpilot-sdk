@@ -17,7 +17,7 @@
 
 ChatPilot SDK is the official TypeScript SDK for integrating [ChatPilot](https://chatpilot.vn) AI chatbot capabilities, customer conversations, product catalogs, services, FAQs, and webhooks into server-side applications.
 
-Use it when a shop already runs ChatPilot on Facebook, Instagram, Zalo, TikTok, or the web, and you need the same assistant inside your own backend: a checkout help bot, a CRM that reads the customer record ChatPilot already has, or an automation that files each new order. The client speaks to the [ChatPilot External API](https://chatpilot.vn/docs/api-integration). One API key is scoped to one Page (one shop or fanpage), so methods do not take a `pageId`.
+Use it when a shop already runs ChatPilot on Facebook, Instagram, Zalo, or the web, and you need the same assistant inside your own backend: a checkout help bot, a CRM that reads the customer record ChatPilot already has, or an automation that files each new order. The client speaks to the [ChatPilot External API](https://chatpilot.vn/docs/api-integration). One API key is scoped to one Page (one shop or fanpage), so methods do not take a `pageId`.
 
 The SDK is open source and free to install. Calling the API counts against the shop's current [ChatPilot subscription](https://chatpilot.vn). Keep the API key on the server. The package has no runtime dependencies: it uses `fetch` and Web Crypto.
 
@@ -103,7 +103,7 @@ Requests send `X-ChatPilot-SDK: js/<version>`. On Node they also send `User-Agen
 
 Dates in responses stay ISO 8601 strings.
 
-`ConversationSource` is `"facebook" | "instagram" | "zalo" | "tiktok" | "web" | "api"`.
+`ConversationSource` is `"facebook" | "instagram" | "zalo" | "web" | "api"`.
 
 The public docs describe the limit as **60 requests / 60 seconds / client IP**, shared by every key from that IP. A burst returns `429`.
 

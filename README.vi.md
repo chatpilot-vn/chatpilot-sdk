@@ -17,7 +17,7 @@
 
 ChatPilot SDK là SDK TypeScript chính thức để gắn khả năng chatbot AI của [ChatPilot](https://chatpilot.vn), hội thoại khách hàng, danh mục sản phẩm, dịch vụ, FAQ và webhook vào ứng dụng phía server.
 
-Dùng SDK khi shop đã chạy ChatPilot trên Facebook, Instagram, Zalo, TikTok hoặc web, và bạn cần cùng một trợ lý trong backend của mình: bot hỗ trợ thanh toán, CRM đọc hồ sơ khách mà ChatPilot đã có, hoặc tự động ghi mỗi đơn mới. Client gọi [External API của ChatPilot](https://chatpilot.vn/docs/api-integration). Một API key gắn với một Page (một shop hoặc fanpage), nên các method không nhận `pageId`.
+Dùng SDK khi shop đã chạy ChatPilot trên Facebook, Instagram, Zalo hoặc web, và bạn cần cùng một trợ lý trong backend của mình: bot hỗ trợ thanh toán, CRM đọc hồ sơ khách mà ChatPilot đã có, hoặc tự động ghi mỗi đơn mới. Client gọi [External API của ChatPilot](https://chatpilot.vn/docs/api-integration). Một API key gắn với một Page (một shop hoặc fanpage), nên các method không nhận `pageId`.
 
 SDK là mã nguồn mở và cài đặt miễn phí. Lượt gọi API tính theo [gói ChatPilot](https://chatpilot.vn) hiện tại của shop. Giữ API key trên server. Package không có dependency lúc chạy: chỉ dùng `fetch` và Web Crypto.
 
@@ -103,7 +103,7 @@ Request gửi `X-ChatPilot-SDK: js/<version>`. Trên Node còn gửi `User-Agent
 
 Ngày trong response giữ dạng chuỗi ISO 8601.
 
-`ConversationSource` là `"facebook" | "instagram" | "zalo" | "tiktok" | "web" | "api"`.
+`ConversationSource` là `"facebook" | "instagram" | "zalo" | "web" | "api"`.
 
 Tài liệu công khai mô tả giới hạn **60 request / 60 giây / IP client**, dùng chung cho mọi key từ IP đó. Vượt ngưỡng trả về `429`.
 
