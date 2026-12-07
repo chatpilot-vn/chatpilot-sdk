@@ -31,6 +31,13 @@ if (isDirectRun) {
   for (const pkg of published) {
     const tag = `v${pkg.version}`;
     const notesPath = writeNotes(pkg, changelog);
+    const title = `${pkg.name} ${tag}`;
+    if (githubReleaseExists(tag)) {
+      execFileSync("gh", ["release", "edit", tag, "--title", title, "--notes-file", notesPath], {
+        stdio: "inherit",
+      });
+      continue;
+    }
     execFileSync(
       "gh",
       [
@@ -38,7 +45,7 @@ if (isDirectRun) {
         "create",
         tag,
         "--title",
-        `${pkg.name} ${tag}`,
+        title,
         "--notes-file",
         notesPath,
         "--target",
@@ -47,6 +54,15 @@ if (isDirectRun) {
       ],
       { stdio: "inherit" },
     );
+  }
+}
+
+function githubReleaseExists(tag) {
+  try {
+    execFileSync("gh", ["release", "view", tag], { stdio: "ignore" });
+    return true;
+  } catch {
+    return false;
   }
 }
 
