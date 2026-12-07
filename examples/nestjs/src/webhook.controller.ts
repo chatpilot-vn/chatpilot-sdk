@@ -1,4 +1,4 @@
-import { BadRequestException, Controller, Headers, Post, Req } from "@nestjs/common";
+import { BadRequestException, Controller, Headers, Inject, Post, Req } from "@nestjs/common";
 import type { RawBodyRequest } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { constructWebhookEvent } from "@chatpilot/sdk/webhooks";
@@ -6,7 +6,7 @@ import type { Request } from "express";
 
 @Controller()
 export class WebhookController {
-  constructor(private readonly config: ConfigService) {}
+  constructor(@Inject(ConfigService) private readonly config: ConfigService) {}
 
   @Post("webhooks/chatpilot")
   async receive(

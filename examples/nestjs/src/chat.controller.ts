@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Post, UseFilters } from "@nestjs/common";
+import { BadRequestException, Body, Controller, Inject, Post, UseFilters } from "@nestjs/common";
 import { ChatPilotExceptionFilter } from "./chatpilot.filter.js";
 import { ChatPilotService } from "./chatpilot.service.js";
 
@@ -10,7 +10,7 @@ interface ChatBody {
 @Controller()
 @UseFilters(ChatPilotExceptionFilter)
 export class ChatController {
-  constructor(private readonly chatpilot: ChatPilotService) {}
+  constructor(@Inject(ChatPilotService) private readonly chatpilot: ChatPilotService) {}
 
   @Post("api/chat")
   async chat(@Body() body: ChatBody) {

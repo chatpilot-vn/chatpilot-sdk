@@ -64,14 +64,15 @@ export class HttpClient {
     this.baseUrl = normalizeBaseUrl(options.baseUrl);
     this.timeout = options.timeout ?? DEFAULT_TIMEOUT_MS;
     this.maxRetries = options.maxRetries ?? DEFAULT_MAX_RETRIES;
-    this.fetchImpl = options.fetch ?? globalThis.fetch;
+    const fetchImpl = resolveFetch(options.fetch);
+    if (typeof fetchImpl !== "function") {
+      throw new ChatPilotError("A fetch implementation is required.");
+    }
+    this.fetchImpl = fetchImpl;
     this.defaultHeaders = { ...options.defaultHeaders };
     this.sleep = options.sleep ?? defaultSleep;
     assertTimeout(this.timeout);
     assertMaxRetries(this.maxRetries);
-    if (typeof this.fetchImpl !== "function") {
-      throw new ChatPilotError("A fetch implementation is required.");
-    }
   }
 
   async request<T>(request: HttpRequest): Promise<T> {
@@ -478,4 +479,12 @@ function defaultSleep(ms: number): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
+}
+
+function resolveFetch(fetchImpl: FetchLike | undefined): FetchLike | undefined {
+  if (fetchImpl) return fetchImpl;
+  if (typeof globalThis.fetch !== "function") return undefined;
+  // workerd's fetch throws "Illegal invocation" unless `this` is the global object.
+  // Storing `globalThis.fetch` and calling it as an instance method changes the receiver.
+  return (input, init) => globalThis.fetch(input, init);
 }

@@ -81,3 +81,34 @@ test("sends chat with the injected fetch and hides upstream errors", async () =>
   assert.equal(down.status, 502);
   assert.equal(((await down.json()) as { error: string }).error, "Chat is unavailable.");
 });
+
+test("sends chat through global fetch with the worker receiver", async () => {
+  const original = globalThis.fetch;
+  let seenUrl = "";
+  globalThis.fetch = function (this: unknown, input: RequestInfo | URL, init?: RequestInit) {
+    if (this !== globalThis) throw new TypeError("Illegal invocation");
+    seenUrl = input instanceof URL ? input.href : String(input);
+    assert.equal(new Headers(init?.headers).get("x-api-key"), "test-key");
+    return Promise.resolve(
+      Response.json({
+        conversationId: "conv_1",
+        messages: [{ role: "assistant", content: "Chào bạn" }],
+      }),
+    );
+  } as typeof fetch;
+  try {
+    const response = await handleRequest(
+      new Request("https://worker.test/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ senderId: "user_1", message: "Xin chào" }),
+      }),
+      env,
+    );
+    assert.equal(response.status, 200);
+    assert.equal(((await response.json()) as { conversationId: string }).conversationId, "conv_1");
+    assert.equal(seenUrl, "https://api.chatpilot.test/v1/chat/messages");
+  } finally {
+    globalThis.fetch = original;
+  }
+});
