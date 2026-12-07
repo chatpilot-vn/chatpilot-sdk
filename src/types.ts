@@ -2,7 +2,7 @@
  * Channel a conversation belongs to.
  * An API-created thread uses `"api"` and is keyed by `senderId`.
  */
-export type ConversationSource = "facebook" | "instagram" | "zalo" | "tiktok" | "web" | "api";
+export type ConversationSource = "facebook" | "instagram" | "zalo" | "web" | "api";
 
 export type FetchLike = typeof fetch;
 
