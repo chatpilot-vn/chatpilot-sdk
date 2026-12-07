@@ -18,6 +18,11 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      # setup-node writes ${NODE_AUTH_TOKEN} into the npmrc npm actually reads.
+      # If this is unset, it substitutes a dummy token and the registry returns 404.
+      # The ~/.npmrc that changesets writes from NPM_TOKEN is not the file npm uses.
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
