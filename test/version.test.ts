@@ -5,6 +5,5 @@ import { VERSION } from "../src/version.js";
 describe("VERSION", () => {
   it("matches package.json", () => {
     expect(VERSION).toBe(pkg.version);
-    expect(VERSION).toBe("0.1.0");
   });
 });
