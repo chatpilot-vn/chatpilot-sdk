@@ -1,5 +1,11 @@
 # @chatpilot/sdk
 
+## 0.2.0
+
+### Minor Changes
+
+- d6f036e: Remove `tiktok` from `ConversationSource`. ChatPilot does not support TikTok.
+
 ## 0.1.1
 
 ### Patch Changes
