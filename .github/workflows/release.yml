@@ -49,7 +49,7 @@ jobs:
       - name: Version or publish
         id: changesets
         if: steps.mode.outputs.pending == 'true' || steps.mode.outputs.token == 'true'
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
           version: npm run version-packages
           publish: npm run release
